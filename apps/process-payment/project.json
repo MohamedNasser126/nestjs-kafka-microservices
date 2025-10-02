@@ -1,7 +1,7 @@
 {
-  "name": "payment-microservice",
+  "name": "process-payment",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/payment-microservice/src",
+  "sourceRoot": "apps/process-payment/src",
   "projectType": "application",
   "tags": [],
   "targets": {
@@ -10,7 +10,7 @@
       "options": {
         "command": "webpack-cli build",
         "args": ["--node-env=production"],
-        "cwd": "apps/payment-microservice"
+        "cwd": "apps/process-payment"
       },
       "configurations": {
         "development": {
@@ -23,8 +23,8 @@
       "cache": true,
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
-        "{workspaceRoot}/dist/apps/payment-microservice/package.json",
-        "{workspaceRoot}/dist/apps/payment-microservice/package-lock.json"
+        "{workspaceRoot}/dist/apps/process-payment/package.json",
+        "{workspaceRoot}/dist/apps/process-payment/package-lock.json"
       ],
       "options": {
         "buildTarget": "build"
@@ -34,7 +34,7 @@
       "dependsOn": ["build"],
       "cache": true,
       "outputs": [
-        "{workspaceRoot}/dist/apps/payment-microservice/workspace_modules"
+        "{workspaceRoot}/dist/apps/process-payment/workspace_modules"
       ],
       "executor": "@nx/js:copy-workspace-modules",
       "options": {
@@ -51,15 +51,15 @@
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "payment-microservice:build",
+        "buildTarget": "process-payment:build",
         "runBuildTargetDependencies": false
       },
       "configurations": {
         "development": {
-          "buildTarget": "payment-microservice:build:development"
+          "buildTarget": "process-payment:build:development"
         },
         "production": {
-          "buildTarget": "payment-microservice:build:production"
+          "buildTarget": "process-payment:build:production"
         }
       }
     },

@@ -17,16 +17,19 @@ async function bootstrap() {
       options: {
         client: {
           brokers: ['localhost:9092'],
-          consumer: {
-            groupId: 'payment-consumer-group',
-          },
+        },
+        consumer: {
+          groupId: 'payment-consumer-group',
+        },
+        producer: {
+          createPartitioner: Partitioners.LegacyPartitioner,
         },
       },
     }
   );
 
   await app.listen();
-  Logger.log(`🚀 payment-microservice is listining to kafka ..............`);
+  Logger.log(`🚀 process payment is up `);
 }
 
 bootstrap();

@@ -10,23 +10,26 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { Partitioners } from 'kafkajs';
 
 async function bootstrap() {
-  const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule,{transport:Transport.KAFKA,
-    options:{
-      client:{
-        brokers:['localhost:9092'],
-        consumer:{
-           groupId:'order-consumer-group'
-        }
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
+    AppModule,
+    {
+      transport: Transport.KAFKA,
+      options: {
+        client: {
+          brokers: ['localhost:9092'],
+        },
+        consumer: {
+          groupId: 'order-consumer-group',
+        },
+        producer: {
+          createPartitioner: Partitioners.LegacyPartitioner,
+        },
       },
-      producer:{ createPartitioner: Partitioners.LegacyPartitioner }
     }
-  });
-
-
-  await app.listen()
-  Logger.log(
-    `🚀 order-microservice is listining to kafka ..............`
   );
+
+  await app.listen();
+  Logger.log(`🚀 order-microservice is listining to kafka ..............`);
 }
 
 bootstrap();
